@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html class="dark scroll-smooth" lang="pt-BR">
+
+<head>
+    <script>(function (w, d, s, l, i) {
+            w[l] = w[l] || []; w[l].push({
+                'gtm.start':
+                    new Date().getTime(), event: 'gtm.js'
+            }); var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+                    'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-XXXXXXX');</script>
+
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>HAPPY BODY - Cambrils Fitness Studio</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;700;800;900&family=Manrope:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f9cd4e",
+                        "on-primary": "#423200",
+                        "background": "#0e0e0c",
+                        "surface": "#1a1a17",
+                        "surface-bright": "#2c2c29",
+                        "on-surface": "#ffffff",
+                        "on-surface-variant": "#adaba7",
+                        "outline-variant": "#484845",
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    fontFamily: {
+                        "headline": ["Lexend"],
+                        "body": ["Manrope"],
+                    }
+                },
+            },
+        }
+    </script>
+
+
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .kinetic-bg {
+            background: linear-gradient(135deg, #f9cd4e 0%, #c39c1d 100%);
+        }
+
+        .pricing-card-highlight {
+            border: 2px solid #f9cd4e;
+            box-shadow: 0 0 40px rgba(249, 205, 78, 0.15);
+        }
+
+        /* Esconder scrollbar mas manter funcionalidade */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        ;
+
+        #mobile-menu {
+            will-change: transform;
+            visibility: hidden;
+            /* Evita que se vea un destello al cargar */
+        }
+
+        /* Cuando el menú esté activo en GSAP, lo hacemos visible */
+        .is-menu-open #mobile-menu {
+            visibility: visible;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-surface font-body selection:bg-primary selection:text-on-primary">
+
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX" height="0" width="0"
+            style="display:none;visibility:hidden"></iframe></noscript>
+
+    <div id="cookie-banner" class="fixed bottom-0 left-0 w-full z-[150] p-4 md:p-6 translate-y-full">
+        <div class="max-w-5xl mx-auto">
+            <div
+                class="bg-[#121212] border border-white/10 p-6 rounded-2xl shadow-2xl backdrop-blur-md flex flex-col lg:flex-row items-center gap-6">
+                <div class="flex-1 text-center lg:text-left">
+                    <h4 class="text-primary font-headline font-bold uppercase text-xs tracking-widest mb-2">Privacidad
+                        de Élite</h4>
+                    <p class="text-gray-400 text-xs leading-relaxed">Usamos cookies para optimizar tu rendimiento en
+                        nuestra web. ¿Cómo quieres proceder?</p>
+                </div>
+                <div class="flex flex-wrap gap-3 justify-center">
+                    <button id="open-settings"
+                        class="text-white text-[10px] uppercase font-bold px-4 py-2 hover:underline">Configurar</button>
+                    <button id="reject-all"
+                        class="border border-white/20 text-white text-[10px] uppercase font-bold px-6 py-3 rounded-lg hover:bg-white/5">Rechazar
+                        todo</button>
+                    <button id="accept-all"
+                        class="bg-primary text-black font-headline font-black px-8 py-3 rounded-lg text-[10px] uppercase italic tracking-widest shadow-lg">Aceptar
+                        todo</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="cookie-modal"
+        class="fixed inset-0 z-[200] hidden items-center justify-center p-4 bg-black/90 backdrop-blur-sm">
+        <div class="bg-[#181818] border border-white/10 w-full max-w-md rounded-2xl p-8 shadow-2xl">
+            <h3 class="text-white font-headline font-black text-2xl uppercase italic mb-6">Ajustes de Cookies</h3>
+
+            <div class="space-y-6">
+                <div class="flex items-center justify-between opacity-50">
+                    <div>
+                        <h5 class="text-white font-bold text-sm">Necesarias</h5>
+                        <p class="text-gray-500 text-[10px]">Funcionamiento básico de la web.</p>
+                    </div>
+                    <div class="w-10 h-5 bg-primary rounded-full relative">
+                        <div class="absolute right-1 top-1 w-3 h-3 bg-black rounded-full"></div>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h5 class="text-white font-bold text-sm">Analítica</h5>
+                        <p class="text-gray-500 text-[10px]">Para medir visitas y rendimiento.</p>
+                    </div>
+                    <input type="checkbox" id="check-analytics"
+                        class="w-5 h-5 accent-primary bg-black border-white/20 rounded">
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h5 class="text-white font-bold text-sm">Marketing</h5>
+                        <p class="text-gray-500 text-[10px]">Google Ads y Meta Pixel.</p>
+                    </div>
+                    <input type="checkbox" id="check-marketing"
+                        class="w-5 h-5 accent-primary bg-black border-white/20 rounded">
+                </div>
+            </div>
+
+            <button id="save-settings"
+                class="w-full mt-8 bg-white text-black font-bold py-3 rounded-lg text-xs uppercase tracking-widest hover:bg-primary transition-colors">Guardar
+                Preferencias</button>
+        </div>
+    </div>
+
+    <button id="cookie-anchor"
+        class="fixed bottom-6 left-6 z-[140] w-12 h-12 bg-white/5 hover:bg-white/10 border border-white/10 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110 group shadow-xl backdrop-blur-md"
+        aria-label="Ajustes de privacidad">
+        <span
+            class="material-symbols-outlined text-white text-xl group-hover:text-primary transition-colors">shield</span>
+    </button>
+
+    <a href="https://wa.me/34600000000?text=Hola%20Gimnasio%20Cambrils!%20Quiero%20más%20información%20sobre%20vuestros%20entrenamientos."
+        target="_blank" id="whatsapp-btn"
+        class="fixed bottom-6 right-6 z-[140] w-14 h-14 bg-[#f9cd4e] rounded-full flex items-center justify-center shadow-[0_10px_30px_rgba(37,211,102,0.4)] transition-all duration-300 hover:scale-110 active:scale-95 group"
+        aria-label="Contactar por WhatsApp">
+
+        <span class="absolute inset-0 rounded-full bg-[#f9cd4e] animate-ping opacity-20"></span>
+
+        <svg class="w-8 h-8 fill-black relative z-10" viewBox="0 0 24 24">
+            <path
+                d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.588-5.946 0-6.556 5.332-11.888 11.888-11.888 3.176 0 6.161 1.237 8.404 3.48 2.242 2.242 3.479 5.227 3.479 8.404 0 6.556-5.331 11.888-11.887 11.888-2.011 0-3.987-.509-5.746-1.472l-6.137 1.697zm6.438-4.635c1.582.975 3.136 1.464 4.815 1.464 5.311 0 9.636-4.325 9.636-9.636 0-2.574-1.002-4.994-2.823-6.814-1.82-1.821-4.24-2.822-6.813-2.822-5.311 0-9.636 4.325-9.636 9.636 0 1.748.513 3.39 1.485 4.811l-1.022 3.731 3.868-1.07zm11.367-6.393c-.266-.134-1.571-.775-1.815-.863-.243-.088-.42-.133-.596.133-.176.265-.684.863-.839 1.04-.155.177-.31.199-.576.066-.266-.134-1.124-.415-2.141-1.321-.791-.705-1.326-1.577-1.482-1.843-.155-.266-.017-.409.117-.542.12-.12.266-.31.399-.465.133-.155.177-.266.266-.443.088-.177.044-.332-.022-.465-.066-.133-.596-1.439-.816-1.971-.214-.52-.449-.45-.596-.458-.134-.006-.31-.007-.487-.007-.177 0-.465.066-.708.332-.243.266-.93.908-.93 2.215 0 1.307.952 2.57 1.085 2.747.133.177 1.874 2.861 4.541 4.012.635.274 1.131.437 1.517.559.638.203 1.22.174 1.679.106.512-.076 1.571-.643 1.792-1.263.221-.621.221-1.152.155-1.263-.066-.11-.243-.177-.509-.311z" />
+        </svg>
+    </a>
+
+    <nav class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-xl border-b border-white/5">
+        <div class="flex justify-between items-center px-6 py-4 max-w-7xl mx-auto">
+            <div class="text-2xl font-black tracking-tighter text-primary font-headline uppercase italic">GIMNASIO CAMBRILS
+            </div>
+
+            <div class="hidden md:flex items-center gap-8">
+                <a class="text-primary border-b-2 border-primary pb-1 text-sm font-bold" href="#">Inicio</a>
+                <a class="text-on-surface-variant hover:text-white transition-colors text-sm font-bold"
+                    href="#servicos">Servicios</a>
+                <a class="text-on-surface-variant hover:text-white transition-colors text-sm font-bold"
+                    href="#planos">Planes</a>
+                <a class="text-on-surface-variant hover:text-white transition-colors text-sm font-bold"
+                    href="#avaliacoes">Opiniones</a>
+                <a href="https://wa.me/34600000000?text=Hola%20Gimnasio%20Cambrils!%20Quiero%20apuntarme%20y%20empezar%20mi%20transformación."
+                    target="_blank" id="nav-whatsapp-btn" class="inline-block">
+                    <button
+                        class="bg-primary hover:brightness-110 text-on-primary font-headline font-extrabold px-6 py-2 rounded transition-all active:scale-95 text-xs tracking-wider uppercase">
+                        Apúntate
+                    </button>
+                </a>
+            </div>
+
+            <button class="md:hidden text-primary" id="open-menu">
+                <span class="material-symbols-outlined text-4xl">menu</span>
+            </button>
+        </div>
+    </nav>
+
+    <div id="mobile-menu-container">
+        <div id="menu-overlay" class="fixed inset-0 bg-black/90 z-[60] hidden opacity-0 transition-opacity"></div>
+
+        <div id="mobile-menu"
+            class="fixed top-0 right-0 h-screen w-[85%] max-w-sm z-[70] translate-x-full flex flex-col p-8 border-l border-white/10 shadow-2xl"
+            style="background-color: #121212 !important;">
+            <div class="flex justify-end mb-12">
+                <button id="close-menu"
+                    class="w-12 h-12 flex items-center justify-center rounded-full bg-white/10 text-white">
+                    <span class="material-symbols-outlined text-3xl">close</span>
+                </button>
+            </div>
+
+            <div class="flex flex-col gap-8">
+                <a class="mobile-link text-3xl text-white font-headline font-black italic uppercase tracking-tighter"
+                    href="#">Inicio</a>
+                <a class="mobile-link text-3xl text-white font-headline font-black italic uppercase tracking-tighter"
+                    href="#servicos">Servicios</a>
+                <a class="mobile-link text-3xl text-white font-headline font-black italic uppercase tracking-tighter"
+                    href="#planos">Planes</a>
+                <a class="mobile-link text-3xl text-white font-headline font-black italic uppercase tracking-tighter"
+                    href="#avaliacoes">Opiniones</a>
+
+                <div class="h-px bg-white/20 my-2 mobile-link"></div>
+
+                <a href="https://wa.me/34600000000?text=Hola%20Gimnasio%20Cambrils!%20Estoy%20viendo%20el%20menú%20y%20me%20gustaría%20apuntarme%20ahora."
+                    target="_blank" id="mobile-menu-whatsapp-btn" class="mobile-link w-full block">
+                    <button
+                        class="w-full bg-primary text-black font-headline font-black py-5 rounded-xl uppercase italic tracking-widest active:scale-95 transition-transform shadow-[0_0_20px_rgba(var(--primary-rgb),0.4)]">
+                        Apúntate ahora
+                    </button>
+                </a>
+            </div>
+        </div>
+    </div>
+    <main>
+        <section class="relative min-h-screen flex items-center pt-20 overflow-hidden hero-content">
+            <div class="absolute inset-0 z-0">
+                <img class="w-full h-full object-cover opacity-30" src="./Assets/GimnasioCambrils.jpg"
+                    alt="Interior del gimnasio">
+                <div class="absolute inset-0 bg-gradient-to-r from-background via-background/90 to-transparent"></div>
+            </div>
+
+            <div class="relative z-10 max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-8">
+                    <span
+                        class="text-primary font-headline font-bold tracking-[0.3em] text-xs uppercase mb-4 block">CAMBRILS
+                        • TARRAGONA</span>
+                    <h1
+                        class="font-headline font-extrabold text-4xl md:text-5xl lg:text-6xl tracking-tighter leading-[0.9] mb-8 uppercase italic">
+                        TRANSFORMA TU CUERPO, <br />
+                        <span class="text-primary">ENCUENTRA TU FELICIDAD</span>
+                    </h1>
+                    <p class="text-on-surface-variant max-w-xl text-lg mb-10 leading-relaxed">
+                        Mucho más que un gimnasio. Un espacio exclusivo de alto rendimiento y bienestar para quienes
+                        buscan
+                        resultados reales en un ambiente de élite.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 mt-8">
+                        <a href="https://wa.me/34600000000?text=Hola%20Gimnasio%20Cambrils!%20He%20visto%20la%20web%20y%20quiero%20empezar%20mi%20entrenamiento%20ahora%20mismo."
+                            target="_blank" id="hero-whatsapp-btn"
+                            class="kinetic-bg text-on-primary font-headline font-extrabold px-10 py-5 rounded text-sm tracking-widest hover:shadow-[0_0_30px_rgba(249,205,78,0.3)] transition-all active:scale-95 uppercase text-center flex items-center justify-center min-w-[200px]">
+                            Empieza ahora
+                        </a>
+
+                        <a href="#horario"
+                            class="border border-outline-variant text-white font-headline font-extrabold px-10 py-5 rounded text-sm tracking-widest hover:bg-surface-bright transition-all active:scale-95 uppercase text-center flex items-center justify-center min-w-[200px]">
+                            Ver horarios
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+
+<section class="py-24 bg-surface" id="servicos">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+            <div>
+                <h2 class="font-headline font-extrabold text-4xl md:text-5xl uppercase tracking-tighter mb-4 italic">
+                    Nuestros Servicios
+                </h2>
+                <div class="w-20 h-1.5 bg-primary"></div>
+            </div>
+            <p class="text-on-surface-variant max-w-md italic">
+                Equipamiento de última generación y metodología centrada en tu objetivo individual.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div
+                class="bg-surface-bright p-8 rounded-xl group hover:ring-2 hover:ring-primary transition-all relative overflow-hidden">
+                <div class="relative z-10">
+                    <span class="material-symbols-outlined text-primary text-4xl mb-6">fitness_center</span>
+                    <h3 class="font-headline font-bold text-2xl mb-4 uppercase">Musculación</h3>
+                    <p class="text-on-surface-variant">Maquinaria de élite para hipertrofia y fuerza con asesoramiento
+                        constante en sala.</p>
+                </div>
+                <span class="absolute -bottom-8 -right-8 text-white/5 text-9xl font-headline font-black">01</span>
+            </div>
+
+            <div
+                class="bg-surface-bright p-8 rounded-xl group hover:ring-2 hover:ring-primary transition-all relative overflow-hidden">
+                <div class="relative z-10">
+                    <span class="material-symbols-outlined text-primary text-4xl mb-6">person_celebrate</span>
+                    <h3 class="font-headline font-bold text-2xl mb-4 uppercase">Entreno Personal</h3>
+                    <p class="text-on-surface-variant">Planes 100% personalizados por Coach01 y Coach02, enfocados totalmente
+                        en tu biomecánica.</p>
+                </div>
+                <span class="absolute -bottom-8 -right-8 text-white/5 text-9xl font-headline font-black">02</span>
+            </div>
+
+            <div
+                class="bg-surface-bright p-8 rounded-xl group hover:ring-2 hover:ring-primary transition-all relative overflow-hidden">
+                <div class="relative z-10">
+                    <span class="material-symbols-outlined text-primary text-4xl mb-6">nutrition</span>
+                    <h3 class="font-headline font-bold text-2xl mb-4 uppercase">Nutrición</h3>
+                    <p class="text-on-surface-variant">Apoyo nutricional completo para garantizar que tu esfuerzo se
+                        refleje ante el espejo.</p>
+                </div>
+                <span class="absolute -bottom-8 -right-8 text-white/5 text-9xl font-headline font-black">03</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-24 bg-background">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div class="relative">
+                <img class="rounded-xl w-full h-[500px] object-cover relative z-10 shadow-2xl"
+                    src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&q=80"
+                    alt="Pareja Fitness">
+                <div class="absolute -bottom-6 -right-6 bg-primary p-8 rounded-xl z-20 hidden md:block">
+                    <p class="text-on-primary font-headline font-black text-4xl italic uppercase">
+                        Familia<br>Cambrils
+                    </p>
+                </div>
+            </div>
+            <div>
+                <h2 class="font-headline font-extrabold text-4xl md:text-5xl uppercase tracking-tighter mb-8 italic">
+                    Ambiente Familiar, Resultados Profesionales
+                </h2>
+                <p class="text-on-surface-variant text-lg mb-6 leading-relaxed">
+                    En <span class="text-primary font-bold">GIMNASIO CAMBRILS</span>, somos una comunidad. Fundada por
+                    <span class="text-white font-bold">Coach01 y Coach02</span>, nuestro objetivo es crear una experiencia
+                    donde entrenes como un atleta pero te sientas como en casa.
+                </p>
+                <div class="flex gap-8 items-center border-t border-white/10 pt-8 mt-8">
+                    <div>
+                        <div class="text-primary text-3xl font-headline font-extrabold">+10</div>
+                        <div class="text-xs uppercase tracking-widest text-on-surface-variant">Años Exp.</div>
+                    </div>
+                    <div>
+                        <div class="text-primary text-3xl font-headline font-extrabold">500+</div>
+                        <div class="text-xs uppercase tracking-widest text-on-surface-variant">Alumnos</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Pricing Section -->
+<section class="py-24 bg-surface-container-low" id="planos">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="font-headline font-extrabold text-4xl md:text-5xl uppercase tracking-tighter mb-4 italic">
+                Nuestros Planes</h2>
+            <p class="text-on-surface-variant font-body">Elige la modalidad que mejor se adapte a tus objetivos.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div
+                class="bg-surface-container-highest p-10 rounded-xl flex flex-col border border-outline-variant/10 group transition-all duration-300 hover:border-outline-variant/30">
+                <h3 class="font-headline font-bold text-xl uppercase mb-6 tracking-widest">Mensual</h3>
+                <div class="mb-8">
+                    <span class="text-4xl font-headline font-black">45€</span>
+                    <span class="text-on-surface-variant font-label">/mes</span>
+                </div>
+                <ul class="space-y-4 mb-10 flex-grow">
+                    <li class="flex items-center gap-3 text-secondary">
+                        <span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+                        <span>Acceso libre al gimnasio</span>
+                    </li>
+                    <li class="flex items-center gap-3 text-secondary">
+                        <span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+                        <span>Clases dirigidas incluidas</span>
+                    </li>
+                    <li class="flex items-center gap-3 text-on-surface-variant/50">
+                        <span class="material-symbols-outlined text-lg">cancel</span>
+                        <span class="line-through">Evaluación inicial</span>
+                    </li>
+                </ul>
+                <button
+                    class="border border-outline-variant text-on-surface font-headline font-bold px-6 py-4 rounded-md text-xs tracking-widest hover:bg-surface-bright transition-all uppercase">
+                    SELECCIONAR PLAN
+                </button>
+            </div>
+
+            <div
+                class="bg-surface-container-highest p-10 rounded-xl flex flex-col pricing-card-highlight relative scale-105 z-10">
+                <div
+                    class="absolute top-0 right-10 -translate-y-1/2 bg-primary text-on-primary px-4 py-1 font-headline font-black text-[10px] tracking-widest uppercase rounded">
+                    Más Popular</div>
+                <h3 class="font-headline font-bold text-xl uppercase mb-6 tracking-widest text-primary">
+                    Trimestral</h3>
+                <div class="mb-8">
+                    <span class="text-4xl font-headline font-black">120€</span>
+                    <span class="text-on-surface-variant font-label">/3 meses</span>
+                </div>
+                <ul class="space-y-4 mb-10 flex-grow">
+                    <li class="flex items-center gap-3 text-on-surface">
+                        <span class="material-symbols-outlined text-primary text-lg"
+                            style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                        <span>Acceso libre al gimnasio</span>
+                    </li>
+                    <li class="flex items-center gap-3 text-on-surface">
+                        <span class="material-symbols-outlined text-primary text-lg"
+                            style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                        <span>Clases dirigidas incluidas</span>
+                    </li>
+                    <li class="flex items-center gap-3 text-on-surface font-bold">
+                        <span class="material-symbols-outlined text-primary text-lg"
+                            style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                        <span>Evaluación inicial completa</span>
+                    </li>
+                    <li class="flex items-center gap-3 text-on-surface">
+                        <span class="material-symbols-outlined text-primary text-lg"
+                            style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                        <span>Soporte vía app</span>
+                    </li>
+                </ul>
+                <button
+                    class="kinetic-bg text-on-primary font-headline font-extrabold px-6 py-4 rounded-md text-xs tracking-widest transition-all hover:shadow-[0_0_20px_rgba(249,205,78,0.4)] active:scale-95 uppercase">
+                    SUSCRIBIRME AHORA
+                </button>
+            </div>
+
+            <div
+                class="bg-surface-container-highest p-10 rounded-xl flex flex-col border border-outline-variant/10 group transition-all duration-300 hover:border-outline-variant/30">
+                <h3 class="font-headline font-bold text-xl uppercase mb-6 tracking-widest">Personalizado</h3>
+                <div class="mb-8">
+                    <span class="text-3xl font-headline font-black">Consultar</span>
+                    <span class="text-on-surface-variant font-label block mt-1">Precio a medida</span>
+                </div>
+                <ul class="space-y-4 mb-10 flex-grow">
+                    <li class="flex items-center gap-3 text-secondary">
+                        <span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+                        <span>Entreno 100% personalizado</span>
+                    </li>
+                    <li class="flex items-center gap-3 text-secondary">
+                        <span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+                        <span>Asesoramiento Anna &amp; Eliot</span>
+                    </li>
+                    <li class="flex items-center gap-3 text-secondary">
+                        <span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+                        <span>Planificación nutricional</span>
+                    </li>
+                </ul>
+                <button
+                    class="border border-outline-variant text-on-surface font-headline font-bold px-6 py-4 rounded-md text-xs tracking-widest hover:bg-surface-bright transition-all uppercase">
+                    SOLICITAR PROPUESTA
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-24 bg-background relative overflow-hidden" id="avaliacoes">
+    <div
+        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[120px] pointer-events-none">
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="text-center mb-16">
+            <h2 class="font-headline font-extrabold text-4xl md:text-5xl uppercase tracking-tighter mb-4 italic">
+                Lo que dicen nuestros alumnos
+            </h2>
+            <div class="w-20 h-1.5 bg-primary mx-auto mb-6"></div>
+            <p class="text-on-surface-variant font-body">
+                Opiniones reales de quienes viven la experiencia <span class="text-white font-bold">GIMNASIO CAMBRILS</span>
+                cada día.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div
+                class="bg-surface-bright p-8 rounded-xl flex flex-col justify-between border border-white/5 hover:border-primary/20 transition-colors">
+                <div>
+                    <div class="flex text-primary mb-6">
+                        <span class="material-symbols-outlined !text-[20px]"
+                            style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined !text-[20px]"
+                            style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined !text-[20px]"
+                            style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined !text-[20px]"
+                            style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined !text-[20px]"
+                            style="font-variation-settings: 'FILL' 1;">star</span>
+                    </div>
+                    <p class="italic text-on-surface-variant leading-relaxed mb-8 text-sm">
+                        "Ambiente espectacular e instructores de diez. Los Coaches cuidan cada detalle del
+                        entrenamiento."
+                    </p>
+                </div>
+                <div class="flex items-center gap-3 border-t border-white/5 pt-6">
+                    <div
+                        class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-black text-xs">
+                        OV</div>
+                    <div class="font-headline font-bold text-white text-sm">Cliente 01</div>
+                </div>
+            </div>
+
+            <div
+                class="bg-surface-bright p-8 rounded-xl flex flex-col justify-between border border-white/5 hover:border-primary/20 transition-colors">
+                <div>
+                    <div class="flex text-primary mb-6">
+                        <span class="material-symbols-outlined !text-[20px]"
+                            style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined !text-[20px]"
+                            style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined !text-[20px]"
+                            style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined !text-[20px]"
+                            style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined !text-[20px]"
+                            style="font-variation-settings: 'FILL' 1;">star</span>
+                    </div>
+                    <p class="italic text-on-surface-variant leading-relaxed mb-8 text-sm">
+                        "El mejor gimnasio de Cambrils. El trato personalizado marca la diferencia en los resultados."
+                    </p>
+                </div>
+                <div class="flex items-center gap-3 border-t border-white/5 pt-6">
+                    <div
+                        class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-black text-xs">
+                        VV</div>
+                    <div class="font-headline font-bold text-white text-sm">Cliente 02</div>
+                </div>
+            </div>
+
+            <div
+                class="bg-surface-bright p-8 rounded-xl flex flex-col justify-between border border-white/5 hover:border-primary/20 transition-colors">
+                <div>
+                    <div class="flex text-primary mb-6">
+                        <span class="material-symbols-outlined !text-[20px]"
+                            style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined !text-[20px]"
+                            style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined !text-[20px]"
+                            style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined !text-[20px]"
+                            style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined !text-[20px]"
+                            style="font-variation-settings: 'FILL' 1;">star</span>
+                    </div>
+                    <p class="italic text-on-surface-variant leading-relaxed mb-8 text-sm">
+                        "Excellent trainers and a very friendly community. Highly recommended for everyone!"
+                    </p>
+                </div>
+                <div class="flex items-center gap-3 border-t border-white/5 pt-6">
+                    <div
+                        class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-black text-xs">
+                        BH</div>
+                    <div class="font-headline font-bold text-white text-sm">Cliente 03</div>
+                </div>
+            </div>
+
+            <div
+                class="bg-surface-bright p-8 rounded-xl flex flex-col justify-between border border-white/5 hover:border-primary/20 transition-colors">
+                <div>
+                    <div class="flex text-primary mb-6">
+                        <span class="material-symbols-outlined !text-[20px]"
+                            style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined !text-[20px]"
+                            style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined !text-[20px]"
+                            style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined !text-[20px]"
+                            style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined !text-[20px]"
+                            style="font-variation-settings: 'FILL' 1;">star</span>
+                    </div>
+                    <p class="italic text-on-surface-variant leading-relaxed mb-8 text-sm">
+                        "Equipamiento de alta gama y un ambiente que te motiva a entrenar duro todos los días."
+                    </p>
+                </div>
+                <div class="flex items-center gap-3 border-t border-white/5 pt-6">
+                    <div
+                        class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-black text-xs">
+                        LV</div>
+                    <div class="font-headline font-bold text-white text-sm">Cliente 04</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section id="horario" class="py-24 bg-background relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="text-center mb-16">
+            <h2
+                class="font-headline font-extrabold text-4xl md:text-5xl uppercase tracking-tighter mb-4 italic text-white">
+                Horario de <span class="text-primary">Entrenamiento</span>
+            </h2>
+            <div class="w-20 h-1.5 bg-primary mx-auto"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div
+                class="schedule-card bg-surface-bright p-10 rounded-2xl border border-white/5 flex items-center justify-between group hover:border-primary/50 transition-all duration-500">
+                <div>
+                    <span class="text-primary font-headline font-bold tracking-widest uppercase text-xs">Turno de
+                        Mañana</span>
+                    <h3 class="text-white text-4xl font-black font-headline mt-2 italic">08:00 — 13:00</h3>
+                </div>
+                <div
+                    class="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-primary transition-colors duration-500">
+                    <span class="material-symbols-outlined text-white group-hover:text-black text-3xl">wb_sunny</span>
+                </div>
+            </div>
+
+            <div
+                class="schedule-card bg-surface-bright p-10 rounded-2xl border border-white/5 flex items-center justify-between group hover:border-primary/50 transition-all duration-500">
+                <div>
+                    <span class="text-primary font-headline font-bold tracking-widest uppercase text-xs">Turno de Tarde
+                        y Noche</span>
+                    <h3 class="text-white text-4xl font-black font-headline mt-2 italic">14:00 — 21:00</h3>
+                </div>
+                <div
+                    class="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-primary transition-colors duration-500">
+                    <span class="material-symbols-outlined text-white group-hover:text-black text-3xl">dark_mode</span>
+                </div>
+            </div>
+        </div>
+
+        <p class="text-center mt-12 text-on-surface-variant font-body text-sm italic">
+            * De lunes a viernes. Consulta horarios especiales para festivos y eventos.
+        </p>
+    </div>
+</section>
+
+<section id="equipo" class="py-24 bg-surface-container-low relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="text-center mb-16">
+            <h2
+                class="font-headline font-extrabold text-4xl md:text-5xl uppercase tracking-tighter mb-4 italic text-white">
+                Nuestros <span class="text-primary">Coaches</span>
+            </h2>
+            <div class="w-20 h-1.5 bg-primary mx-auto mb-6"></div>
+            <p class="text-on-surface-variant font-body">Liderando tu transformación con experiencia y precisión.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-5xl mx-auto">
+            <div class="group">
+                <div
+                    class="relative overflow-hidden rounded-2xl aspect-[4/5] mb-6 border border-white/5 group-hover:border-primary/50 transition-all duration-500">
+                    <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?q=80&w=800&auto=format&fit=crop"
+                        alt="Anna - Coach Happy Body"
+                        class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-80">
+                    </div>
+
+                    <div
+                        class="absolute bottom-6 left-6 flex gap-3 translate-y-10 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+                        <!-- <a href="#" class="w-10 h-10 rounded bg-primary flex items-center justify-center text-black hover:bg-white transition-colors">
+                                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.332 3.608 1.308.975.975 1.247 2.242 1.308 3.607.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.061 1.365-.333 2.632-1.308 3.608-.975.975-2.242 1.246-3.608 1.308-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.332-3.608-1.308-.975-.975-1.247-2.242-1.308-3.607-.058-1.266-.07-1.646-.07-4.85s.012-3.584.07-4.85c.062-1.365.332-2.632 1.308-3.608.975-.975 2.242-1.246 3.608-1.308 1.266-.058 1.646-.07 4.85-.07" /></svg>
+                                </a> -->
+                    </div>
+                </div>
+                <h3 class="text-white font-headline font-black text-2xl uppercase italic tracking-tighter">Coach 01</h3>
+                <span class="text-primary font-headline font-bold text-xs uppercase tracking-[0.2em]">Especialista en
+                    Biomecánica</span>
+                <p class="text-on-surface-variant mt-4 text-sm leading-relaxed">
+                    Con un enfoque meticuloso en la técnica, Coach 01 transforma la manera en que te mueves para maximizar
+                    resultados y prevenir lesiones.
+                </p>
+            </div>
+
+            <div class="group">
+                <div
+                    class="relative overflow-hidden rounded-2xl aspect-[4/5] mb-6 border border-white/5 group-hover:border-primary/50 transition-all duration-500">
+                    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=800&auto=format&fit=crop"
+                        alt="Eliot - Coach Happy Body"
+                        class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-80">
+                    </div>
+
+                    <div
+                        class="absolute bottom-6 left-6 flex gap-3 translate-y-10 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+                        <!-- <a href="#" class="w-10 h-10 rounded bg-primary flex items-center justify-center text-black hover:bg-white transition-colors">
+                                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.332 3.608 1.308.975.975 1.247 2.242 1.308 3.607.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.061 1.365-.333 2.632-1.308 3.608-.975.975-2.242 1.246-3.608 1.308-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.332-3.608-1.308-.975-.975-1.247-2.242-1.308-3.607-.058-1.266-.07-1.646-.07-4.85s.012-3.584.07-4.85c.062-1.365.332-2.632 1.308-3.608.975-.975 2.242-1.246 3.608-1.308 1.266-.058 1.646-.07 4.85-.07" /></svg>
+                                </a> -->
+                    </div>
+                </div>
+                <h3 class="text-white font-headline font-black text-2xl uppercase italic tracking-tighter">Coach 02</h3>
+                <span class="text-primary font-headline font-bold text-xs uppercase tracking-[0.2em]">Performance &
+                    Nutrición</span>
+                <p class="text-on-surface-variant mt-4 text-sm leading-relaxed">
+                    Experto en alto rendimiento, Coach 02 combina entrenamiento de fuerza y planes nutricionales para
+                    llevar tu cuerpo al siguiente nivel competitivo.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-24 bg-surface relative overflow-hidden" id="contato">
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div
+            class="bg-surface-bright rounded-2xl overflow-hidden shadow-2xl flex flex-col lg:flex-row border border-white/5">
+            <div class="lg:w-1/2 p-12 lg:p-16">
+                <h2 class="font-headline font-extrabold text-3xl uppercase tracking-tighter mb-6 italic text-white">
+                    Encuéntranos en Cambrils
+                </h2>
+                <div class="w-16 h-1.5 bg-primary mb-8"></div>
+
+                <div class="space-y-8">
+                    <div class="flex items-start gap-5">
+                        <div class="w-10 h-10 rounded bg-primary/10 flex items-center justify-center shrink-0">
+                            <span class="material-symbols-outlined text-primary text-xl">location_on</span>
+                        </div>
+                        <div>
+                            <h4 class="font-headline font-bold text-white uppercase text-sm tracking-widest mb-1">
+                                Dirección</h4>
+                            <p class="text-on-surface-variant text-sm">Avinguda de la XXXXXXXXXX, XX, 43850<br>
+                                Cambrils, Tarragona, España</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-5">
+                        <div class="w-10 h-10 rounded bg-primary/10 flex items-center justify-center shrink-0">
+                            <span class="material-symbols-outlined text-primary text-xl">schedule</span>
+                        </div>
+                        <div>
+                            <h4 class="font-headline font-bold text-white uppercase text-sm tracking-widest mb-1">
+                                Horario</h4>
+                            <p class="text-on-surface-variant text-sm">Lunes a Viernes: 08:00 — 13:00 / 14:00 - 21:00
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-5">
+                        <div class="w-10 h-10 rounded bg-primary/10 flex items-center justify-center shrink-0">
+                            <span class="material-symbols-outlined text-primary text-xl">phone_iphone</span>
+                        </div>
+                        <div>
+                            <h4 class="font-headline font-bold text-white uppercase text-sm tracking-widest mb-1">
+                                WhatsApp</h4>
+                            <p class="text-on-surface-variant text-sm font-bold">+34 600 000 000</p>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="https://maps.app.goo.gl/AquguB5rW7tLmybP6" target="_blank"
+                    class="inline-block mt-12 kinetic-bg text-on-primary font-headline font-extrabold px-10 py-5 rounded text-xs tracking-[0.2em] transition-all w-full md:w-auto uppercase text-center">
+                    ABRIR EN EL GPS
+                </a>
+            </div>
+
+            <div class="lg:w-1/2 h-[450px] lg:h-auto relative">
+                <iframe class="w-full h-full grayscale invert opacity-80 contrast-125"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3000.4182!2d1.0558!3d41.0673!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDHCsDA0JzAyLjMiTiAxwrAwMycyMC45IkU!5e0!3m2!1ses!2ses!4v1625000000000"
+                    style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+                <div class="absolute inset-0 pointer-events-none bg-primary/5 mix-blend-multiply"></div>
+            </div>
+        </div>
+    </div>
+</section>
+</main>
+
+<footer class="bg-surface w-full py-16 px-6 border-t border-white/5">
+    <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-12">
+
+            <div class="md:col-span-6 space-y-6">
+                <div class="text-3xl font-black text-white font-headline italic tracking-tighter leading-none">
+                    GIMNASIO<span class="text-primary">CAMBRILS</span>
+                </div>
+                <p class="text-on-surface-variant font-body text-sm leading-relaxed max-w-sm">
+                    Elevando el estándar del fitness en Cambrils mediante una metodología de élite y atención
+                    personalizada. Tu mejor versión comienza aquí.
+                </p>
+                <div class="flex gap-4">
+                    <a href="https://www.instagram.com/" target="_blank"
+                        class="w-11 h-11 rounded border border-white/10 flex items-center justify-center text-white hover:bg-primary hover:text-black hover:border-primary transition-all duration-300"
+                        aria-label="Instagram">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                            <path
+                                d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.332 3.608 1.308.975.975 1.247 2.242 1.308 3.607.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.061 1.365-.333 2.632-1.308 3.608-.975.975-2.242 1.246-3.608 1.308-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.332-3.608-1.308-.975-.975-1.247-2.242-1.308-3.607-.058-1.266-.07-1.646-.07-4.85s.012-3.584.07-4.85c.062-1.365.332-2.632 1.308-3.608.975-.975 2.242-1.246 3.608-1.308 1.266-.058 1.646-.07 4.85-.07m0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948s.014 3.667.072 4.947c.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072s3.667-.014 4.947-.072c4.358-.2 6.78-2.618 6.98-6.98.058-1.281.072-1.689.072-4.948s-.014-3.667-.072-4.947c-.2-4.358-2.618-6.78-6.98-6.98-1.28-.058-1.689-.072-4.948-.072z" />
+                            <circle cx="12" cy="12" r="4" />
+                            <circle cx="18.375" cy="5.625" r="1.438" />
+                        </svg>
+                    </a>
+                    <a href="https://www.facebook.com/"
+                        target="_blank"
+                        class="w-11 h-11 rounded border border-white/10 flex items-center justify-center text-white hover:bg-primary hover:text-black hover:border-primary transition-all duration-300"
+                        aria-label="Facebook">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                            <path
+                                d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="md:col-span-6 grid grid-cols-2 gap-8">
+                <div>
+                    <h5 class="text-white font-headline font-bold text-xs uppercase mb-6 tracking-[0.2em]">Gimnasio
+                    </h5>
+                    <ul class="space-y-4 text-on-surface-variant font-label text-xs">
+                        <li><a href="#servicos" class="hover:text-primary transition-colors">Clases y Entrenos</a>
+                        </li>
+                        <li><a href="#planos" class="hover:text-primary transition-colors">Planes y Precios</a></li>
+                        <li><a href="#avaliacoes" class="hover:text-primary transition-colors">Opiniones</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Nuestro Equipo</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-white font-headline font-bold text-xs uppercase mb-6 tracking-[0.2em]">Legal
+                    </h5>
+                    <ul class="space-y-4 text-on-surface-variant font-label text-xs">
+                        <li><a href="#" class="hover:text-primary transition-colors">Términos de Uso</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Política de Privacidad</a>
+                        </li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Cookies</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-20 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
+            <p
+                class="text-on-surface-variant font-label text-[10px] uppercase tracking-widest text-center md:text-left">
+                © 2026 Gimnasio Cambrils. Todos los derechos reservados.
+            </p>
+            <div class="flex items-center gap-2">
+                <div class="w-1 h-1 rounded-full bg-primary animate-pulse"></div>
+                <p class="text-white font-label text-[10px] uppercase tracking-[0.3em]">Built for Excellence</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+<script src="script.js"></script>
+</body>
+
+</html>
